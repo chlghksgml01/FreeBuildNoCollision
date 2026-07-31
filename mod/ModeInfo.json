@@ -1,0 +1,13 @@
+{
+	"ModName": "FreeBuild No Collision",
+	"ModAuthor": "Aeng",
+	"ModUrl": "",
+	"ModVersion": "0.1.0",
+	"ModDescription": "[h3]Relax building collision checks[/h3]\r\nAllows placing building pieces even when they would normally be blocked by overlapping other objects (and related placement collision boxes).\r\n\r\nCompanion to FreeBuild No Snap / Support. Uses a separate Content\\Paks overlay: WS-WindowsNoEditor_2_P.pak.\r\n\r\n[b]Setup:[/b] Subscribe or copy mod folder, run INSTALL_OVERLAY.bat once, apply in Mods menu, restart.\r\n\r\n[b]Note:[/b] Experimental. May not remove every world collision / foliage edge case.",
+	"ModChangenotes": "v0.1.0: Initial experimental collision-relax overlay pipeline.",
+	"ModeImagePath": "",
+	"ModID": "",
+	"PluginName": "FreeBuildNoCollision",
+	"PackageCRC": [],
+	"SupportLinux": "false"
+}

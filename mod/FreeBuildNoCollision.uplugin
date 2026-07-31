@@ -1,0 +1,23 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "0.1.0",
+	"FriendlyName": "FreeBuild No Collision",
+	"Description": "Relaxes building placement collision / overlap checks so pieces can be placed through other objects more freely.",
+	"Category": "UGC",
+	"CreatedBy": "Aeng",
+	"CreatedByURL": "",
+	"DocsURL": "",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": true,
+	"IsBetaVersion": true,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Plugins": [
+		{
+			"Name": "SimpleUGC",
+			"Enabled": true
+		}
+	]
+}

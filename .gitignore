@@ -1,0 +1,13 @@
+*.pak
+*.sig
+*.uasset
+*.uexp
+*.ubulk
+*.dll
+*.exe
+Saved/
+Cooked/
+Intermediate/
+Binaries/
+Thumbs.db
+.DS_Store
