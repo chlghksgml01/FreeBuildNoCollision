@@ -29,9 +29,10 @@ Collision experiments produced several **total placement lockouts**; see **[docs
 5. If placement dies: delete `_2_P` (+`.sig`) from `Content\Paks`; keep `_1_P` if needed.
 6. “Game won’t launch” can be **SteamAPI init failure** — launch from Steam and check `WS.log`.
 
-### Next experiment
+### Next experiment (local build ready — not in game)
 
-Restore JianZhu **Base** from FreeBuild’s `Backup_Base_Original`, patch **bools only**, cook **Base only**, ship a tiny `_2_P`, test carefully.
+Base restored → `tools/patch_base_only.py` → small `_2_P` (~221 KB / 130 entries) built under `SMTemp` **only**.  
+Say “install” to copy into `Content\Paks` for a controlled test; if placement dies, delete `_2_P`.
 
 ---
 

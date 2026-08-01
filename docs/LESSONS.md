@@ -93,13 +93,23 @@ That’s **Steam not attached** (run from Steam library), not necessarily a bad 
 
 ## Current direction (after reset)
 
-1. Restore `Content/Blueprints/JianZhu/Base` from FreeBuild `Backup_Base_Original`.  
-2. Re-apply **only** carefully chosen bools (no extent edits).  
-3. Cook **`/Game/Blueprints/JianZhu/Base` only** → small `_2_P`.  
-4. Test with FreeBuild `_1_P` still present; uninstall `_2_P` immediately if normal build breaks.  
-5. Only then expand beyond Base.
+### Done locally (2026-08-01) — not installed to game yet
 
-Candidate first collision lever (unproven alone): `bUseCollisionJianCeBox = false` — may itself break placement; validate on Base-only pak.
+1. Restored editor `JianZhu/Base` from FreeBuild `Backup_Base_Original`.  
+2. Ran `tools/patch_base_only.py` (bools + FreeBuild-style distances only; **no** extent edits; ZhiNeng stays FALSE).  
+   - STATS: scanned/patched 139 assets with building comps; saved 68 packages.  
+3. Cooked `/Game/Blueprints/JianZhu/Base` (early-stop after ~65/69 Base `.uasset` freshly cooked — dependency cook was exploding).  
+4. Built a **small** `WS-WindowsNoEditor_2_P.pak` (~221 KB, **130** mount entries / 65 uassets) under `C:\SMTemp\FreeBuildNoCollision\PakCooked\`.  
+5. **Not** copied into retail `Content\Paks` — game still has base + `_1_P` only.
+
+### Still to do when testing
+
+1. Manually install that tiny `_2_P` (+`.sig`) beside `_1_P`.  
+2. If normal build breaks → delete `_2_P` immediately.  
+3. If OK, measure whether dense flora / overlap placement actually improves.  
+4. Only then expand beyond Base (and finish cooking any missing Base assets if needed).
+
+Candidate collision lever (unproven alone): `bUseCollisionJianCeBox = false` — may itself break placement; this Base-only pak is the controlled test.
 
 ---
 
