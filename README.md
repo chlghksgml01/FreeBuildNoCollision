@@ -15,10 +15,13 @@ Companion: [FreeBuildNoSnapSupport](https://github.com/chlghksgml01/FreeBuildNoS
 
 ## Status (2026-08)
 
-**WIP — retail collision overlay not ready.**
+**Partial success (2026-08-01):** Base-only `_2_P` beside FreeBuild `_1_P`.
 
-FreeBuild (`_1_P`) remains the working snap/support mod.  
-Collision experiments produced several **total placement lockouts**; see **[docs/LESSONS.md](docs/LESSONS.md)** for the full postmortem.
+- Structure pieces (floor/wall/roof/fence/terrain pieces): **overlap placement works**; snap-attach still OK.  
+- Production / furniture / chests / beds / decor: still *충돌이 감지되었습니다* (not in Base cook).  
+- Terrain-vs-terrain block: still present — leave alone.  
+
+Full postmortem + next folders: **[docs/LESSONS.md](docs/LESSONS.md)**.
 
 ### Hard rules learned
 
@@ -29,10 +32,9 @@ Collision experiments produced several **total placement lockouts**; see **[docs
 5. If placement dies: delete `_2_P` (+`.sig`) from `Content\Paks`; keep `_1_P` if needed.
 6. “Game won’t launch” can be **SteamAPI init failure** — launch from Steam and check `WS.log`.
 
-### Next experiment (local build ready — not in game)
+### Next
 
-Base restored → `tools/patch_base_only.py` → small `_2_P` (~221 KB / 130 entries) built under `SMTemp` **only**.  
-Say “install” to copy into `Content\Paks` for a controlled test; if placement dies, delete `_2_P`.
+Expand the **same safe bool recipe** to `GongZuoTai` / `JiaJu` / `RongQi` (then `QiTa` if needed) — not a full JianZhu dump.
 
 ---
 

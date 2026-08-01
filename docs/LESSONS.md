@@ -93,23 +93,38 @@ That’s **Steam not attached** (run from Steam library), not necessarily a bad 
 
 ## Current direction (after reset)
 
-### Done locally (2026-08-01) — not installed to game yet
+### Verified retail test (2026-08-01) — Base-only `_2_P`
+
+Installed beside FreeBuild `_1_P`. Same bool recipe as `tools/patch_base_only.py` (no extent edits).
+
+| Category | Result |
+|---|---|
+| Floor / wall snap-attach | OK — pieces still attach normally |
+| Terrain pieces, walls, roofs, fences | **Overlap OK** vs grass, other buildings, decor, etc. |
+| Production / furniture / beds / chests / decor (“기타·생산”) | Still blocked: *건물: 충돌이 감지되었습니다…* |
+| Terrain-vs-terrain block (*이곳에는 건축할 수 없습니다*) | Still blocked — **leave as-is** (desired) |
+
+**Why furniture / production still collide:** `_2_P` only cooked `/Game/Blueprints/JianZhu/Base`.  
+Those items live under other folders, e.g. `GongZuoTai`, `JiaJu`, `QiTa`, `RongQi`, `ZiDongShengChan`, …
+
+**Why structure pieces work:** they inherit / are under **Base** (or Base-patched CDOs), so collision JianCe off + related bools applied.
+
+### Local build notes
 
 1. Restored editor `JianZhu/Base` from FreeBuild `Backup_Base_Original`.  
-2. Ran `tools/patch_base_only.py` (bools + FreeBuild-style distances only; **no** extent edits; ZhiNeng stays FALSE).  
-   - STATS: scanned/patched 139 assets with building comps; saved 68 packages.  
-3. Cooked `/Game/Blueprints/JianZhu/Base` (early-stop after ~65/69 Base `.uasset` freshly cooked — dependency cook was exploding).  
-4. Built a **small** `WS-WindowsNoEditor_2_P.pak` (~221 KB, **130** mount entries / 65 uassets) under `C:\SMTemp\FreeBuildNoCollision\PakCooked\`.  
-5. **Not** copied into retail `Content\Paks` — game still has base + `_1_P` only.
+2. `tools/patch_base_only.py` — STATS: 139 with comps patched; 68 packages saved.  
+3. Cook Base (early-stop ~65/69 Base `.uasset`).  
+4. Small pak ~221 KB / 130 mount entries.  
+5. Installed to `Content\Paks` for the test above.
 
-### Still to do when testing
+### Next expansion (when requested)
 
-1. Manually install that tiny `_2_P` (+`.sig`) beside `_1_P`.  
-2. If normal build breaks → delete `_2_P` immediately.  
-3. If OK, measure whether dense flora / overlap placement actually improves.  
-4. Only then expand beyond Base (and finish cooking any missing Base assets if needed).
+Same **safe** bool recipe, folder-by-folder (not whole JianZhu dump):
 
-Candidate collision lever (unproven alone): `bUseCollisionJianCeBox = false` — may itself break placement; this Base-only pak is the controlled test.
+1. `GongZuoTai` + `JiaJu` + `RongQi` (workbenches, furniture, containers)  
+2. Then `QiTa` / decor-heavy folders if still blocked  
+3. Keep pak modest; if placement bricks → remove `_2_P` only  
+4. Do **not** reintroduce extent copies / ZhiNeng TRUE / NoTerrain kitchen-sink
 
 ---
 
