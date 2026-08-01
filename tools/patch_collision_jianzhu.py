@@ -1,3 +1,6 @@
+﻿# DEPRECATED / UNSAFE as a wholesale recipe.
+# See docs/LESSONS.md and tools/patch_base_only.py for the current Base-only approach.
+# Especially: never set bZhiNeng* = True; never copy JianCe extents from native CDO.
 # -*- coding: utf-8 -*-
 """
 Patch /Game/Blueprints/JianZhu HJianZhuBuildingComponent collision / overlap placement checks.
