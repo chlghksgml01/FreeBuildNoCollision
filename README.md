@@ -15,11 +15,12 @@ Companion: [FreeBuildNoSnapSupport](https://github.com/chlghksgml01/FreeBuildNoS
 
 ## Status (2026-08)
 
-**Wave 3 installed (2026-08-01):** remaining JianZhu decorations/buildings beyond furniture folders.
+**Working overlay (2026-08-01, retail verified):**
 
-- Waves 1–2 kept: Base + `GongZuoTai` / `JiaJu` / `RongQi`  
-- Wave 3: `QiTa`, `Tier*`, lights, festival, defense, traps, … (`tools/patch_rest_wave.py`)  
-- `_2_P` ≈ 9.8 MB / 1804 entries — large, but **safe flags only**; if build breaks → delete `_2_P`  
+- Wave 1 Base structures + wave 2 furniture folders + wave 3 remaining JianZhu decor/buildings  
+- Overlap placement confirmed OK on remaining decorations/buildings  
+- `_2_P` ≈ 9.8 MB / 1804 entries (safe flags only) beside FreeBuild `_1_P`  
+- If build ever bricks → delete `_2_P` only  
 
 Full log: **[docs/LESSONS.md](docs/LESSONS.md)**.
 

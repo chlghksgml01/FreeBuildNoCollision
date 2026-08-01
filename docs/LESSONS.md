@@ -117,8 +117,8 @@ User ask: everything **except** campfire / workbench / chest / furniture folders
 - `_2_P` rebuilt ≈ **9.8 MB / 1804** mount entries — **same size class as the old bad pak**, but **safe bool recipe only** (no zero extents / ZhiNeng TRUE)  
 - Installed to `Content\Paks` beside `_1_P`
 
-**Retest:** tier structure skins, lights, festival decor, QiTa (note: beds live under QiTa), traps, farms, etc.  
-If vanilla placement bricks → delete `_2_P` immediately (same recovery as before).
+**Retail verified (2026-08-01 evening):** user confirmed remaining decorations / buildings **work** (overlap placement OK).  
+Terrain-vs-terrain block still intentionally left alone from earlier tests.
 
 Script: `tools/patch_rest_wave.py`
 
