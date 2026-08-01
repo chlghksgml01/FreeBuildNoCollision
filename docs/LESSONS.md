@@ -104,27 +104,23 @@ Installed beside FreeBuild `_1_P`. Same bool recipe as `tools/patch_base_only.py
 | Production / furniture / beds / chests / decor (“기타·생산”) | Still blocked: *건물: 충돌이 감지되었습니다…* |
 | Terrain-vs-terrain block (*이곳에는 건축할 수 없습니다*) | Still blocked — **leave as-is** (desired) |
 
-**Why furniture / production still collide:** `_2_P` only cooked `/Game/Blueprints/JianZhu/Base`.  
-Those items live under other folders, e.g. `GongZuoTai`, `JiaJu`, `QiTa`, `RongQi`, `ZiDongShengChan`, …
+**Why furniture / production still collide (at that time):** `_2_P` only cooked `/Game/Blueprints/JianZhu/Base`.
 
-**Why structure pieces work:** they inherit / are under **Base** (or Base-patched CDOs), so collision JianCe off + related bools applied.
+### Wave 2 (2026-08-01 evening) — installed, awaiting retest
 
-### Local build notes
+Same safe recipe via `tools/patch_furniture_wave.py` on:
 
-1. Restored editor `JianZhu/Base` from FreeBuild `Backup_Base_Original`.  
-2. `tools/patch_base_only.py` — STATS: 139 with comps patched; 68 packages saved.  
-3. Cook Base (early-stop ~65/69 Base `.uasset`).  
-4. Small pak ~221 KB / 130 mount entries.  
-5. Installed to `Content\Paks` for the test above.
+- `GongZuoTai` (workbenches / production)  
+- `JiaJu` (furniture / decor)  
+- `RongQi` (containers)
 
-### Next expansion (when requested)
+STATS: scanned 299, with_comp/patched 286, saved 143, failed 3, skipped 10.
 
-Same **safe** bool recipe, folder-by-folder (not whole JianZhu dump):
+Rebuilt `_2_P` = **Base + GongZuoTai + JiaJu + RongQi** (~850 KB, **412** mount entries).  
+Installed to `Content\Paks` (still keep `_1_P`). **Please retest** campfire / workbench / chest / bed / decor overlap.
 
-1. `GongZuoTai` + `JiaJu` + `RongQi` (workbenches, furniture, containers)  
-2. Then `QiTa` / decor-heavy folders if still blocked  
-3. Keep pak modest; if placement bricks → remove `_2_P` only  
-4. Do **not** reintroduce extent copies / ZhiNeng TRUE / NoTerrain kitchen-sink
+If still blocked on some items → likely `QiTa` or other folders; expand next.  
+If placement bricks → delete `_2_P` only.
 
 ---
 
