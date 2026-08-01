@@ -2,7 +2,7 @@
 
 Experimental Soulmask mod research: relax **building placement collision / overlap** checks.
 
-This is a **companion** to [FreeBuildNoSnapSupport](https://github.com/chlghksgml01/FreeBuildNoSnapSupport) (snap / support / floating).
+Companion to [FreeBuildNoSnapSupport](https://github.com/chlghksgml01/FreeBuildNoSnapSupport) (snap / support / floating).
 
 | Mod | What it targets | Overlay |
 |---|---|---|
@@ -13,23 +13,31 @@ Cooked game assets and `.pak` binaries are **not** published here.
 
 ---
 
-## Why a separate mod?
+## Status
 
-FreeBuild No Snap / Support already proved the pipeline:
+**WIP / experimental — not a finished Workshop release.**
 
-1. Patch `HJianZhuBuildingComponent` defaults on `/Game/Blueprints/JianZhu` via editor reflection
-2. Cook
-3. Install as a high-priority `Content\Paks\WS-…_P.pak`
+What we know so far:
 
-Collision checks are a **different native stage** (`HasDetectedCollision`, foliage/tree overlap, terrain overlap, …). This repo tracks the collision-focused property set and build notes.
+1. Placement “too close / overlapping” is **not** mainly mesh colliders. It uses **virtual detection boxes** (`JianCeBox*`) on `HJianZhuBuildingComponent`, queried by native functions such as `HasDetectedCollision`.
+2. Same Modkit pipeline as FreeBuild works in principle: patch JianZhu BP CDOs → cook → `WS-…_2_P.pak` in `Content\Paks`.
+3. UGC alone cannot rewrite those native C++ checks; we only change the **inputs** (bools / related props) the checks read.
+4. New buildings added in game updates need a **re-patch / re-cook** with this approach (per-BP overlay).
+
+### Pitfalls already hit in testing
+
+| Mistake | What happened |
+|---|---|
+| Putting `bZhiNeng*` in **TRUE** | `ZhiNeng` (只能) means **“can only …”**, not “allowed to …”. `bZhiNengBuildUnderWater = true` forced “must build underwater” style failures. **Always FALSE (or leave default).** |
+| Aggressive extras (`FitEverythingNoTerrain` / `NoZhiBei`, zeroing box extents, huge `MaxFitTerrainSlope`) | One build made **almost all placement fail** (“cannot build here”). Rolled back; treat those as dangerous until proven. |
+
+> Note: early `tools/` scripts in this repo may still list outdated TRUE candidates. **Prefer this README / `SETUP.md` for current guidance.** Scripts will be refreshed later.
 
 ---
 
-## Status
+## Why a separate mod?
 
-**WIP / experimental.** Folder scaffolding + probe/patch scripts exist. A retail `_2_P` overlay still needs a successful Modkit patch → cook → UnrealPak pass and in-game verification.
-
-Native placement still has multiple verification stages; flipping CDO bools may not clear every case (especially dense foliage / special collide lists).
+FreeBuild proved the overlay pipeline for snap/support/floating. Collision / dense flora / wall-hugging decor is a **different validation lane** (`HasDetectedCollision`, foliage/tree overlap, terrain overlap, …).
 
 ---
 
@@ -37,19 +45,20 @@ Native placement still has multiple verification stages; flipping CDO bools may 
 
 ```text
 mod/          UGC metadata + install bats
-tools/        Modkit Python probe/patch scripts
-SETUP.md      Build / install notes
+tools/        Modkit Python probe/patch scripts (may lag docs)
+SETUP.md      Property guidance + pipeline
+docs/         Extra notes
 ```
 
 ---
 
 ## High-level reproduction
 
-1. Soulmask Modkit: run `tools/probe_collision_props.py`, then `tools/patch_collision_jianzhu.py`
+1. Soulmask Modkit: probe, then patch JianZhu CDOs using the **conservative** flag set in `SETUP.md`
 2. Cook `/Game/Blueprints/JianZhu`
 3. Pack as `WS-WindowsNoEditor_2_P.pak` (+ `.sig`) into `OverlayPaks\`
-4. `INSTALL_OVERLAY.bat` → game `WS\Content\Paks`
-5. Enable in Mods menu, restart, test placement into blocked spots
+4. `INSTALL_OVERLAY.bat` → game `WS\Content\Paks` (keep FreeBuild as `_1_P` if used)
+5. Enable in Mods menu, restart, test
 
 Never overwrite the base `WS-WindowsNoEditor.pak`.
 
