@@ -1,40 +1,24 @@
 # Collision placement notes
 
-## Native stages (from game strings)
+See **[LESSONS.md](LESSONS.md)** for the full trial-and-error log.
 
-Under building placement (`JianZhuBaiFang`):
+## Native stages
 
 - `HasDetectedCollision`
 - `HasCollidedTeDingJianZhu` / `HasCollidedJianZhuQiang`
-- `HasOverlapJianZhuShuWuTree`
-- `HasOverlapTerrain`
+- `HasOverlapJianZhuShuWuTree` / `HasOverlapTerrain`
 - Fit / hang / hook / verify cases
 
-These are **native** queries. Overlay mods change BP/CDO **inputs**, not the function bodies.
+Overlay changes BP inputs; it does not patch these C++ bodies.
 
-## Detection boxes vs mesh colliders
+## Detection boxes ≠ mesh colliders
 
-Placement blocking is driven mainly by **virtual JianCe boxes** on `HJianZhuBuildingComponent` (e.g. `bUseCollisionJianCeBox`, `CollisionJianCeBoxExtent`), not by “deleting” building mesh colliders. Stripping mesh collision is the wrong target for this mod and can break physics / NPC use.
+Placement uses virtual JianCe config on `HJianZhuBuildingComponent`.  
+Deleting mesh collision is the wrong approach and breaks physics / NPC use.
 
-## CDO levers
+## Stacking
 
-See `SETUP.md` for the **current conservative** TRUE/FALSE list.
+`_1_P` = FreeBuild snap/support (working).  
+`_2_P` = collision experiments (currently unsafe for wholesale release).
 
-Especially:
-
-- Turn **off** collision JianCe usage flags
-- Keep all `bZhiNeng*` (**只能 = can only**) **FALSE** — never TRUE
-- Turn **on** `bYunXuFitEverything` / `bZhiChiBuildOnShuWuTree` (allow), not ZhiNeng variants
-
-## Pitfalls
-
-1. **ZhiNeng in BOOL_TRUE** → “must build underwater / only on terrain / only indoors” style lockouts.
-2. **Over-aggressive fit/extent tweaks** → one build blocked essentially all placement; remove `_2_P` from `Content\Paks` to recover.
-
-## Stacking with FreeBuild No Snap
-
-Use `_2_P` alongside FreeBuild `_1_P`. Distinct `_P` names matter for Unreal pak priority. Never overwrite base `WS-WindowsNoEditor.pak`.
-
-## Workshop expectation
-
-Steam Workshop installs under `WS\Mods\...` only. Players still need `INSTALL_OVERLAY.bat` (or equivalent) to copy the overlay pak into `WS\Content\Paks`.
+Never overwrite base `WS-WindowsNoEditor.pak`.

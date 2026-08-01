@@ -1,83 +1,45 @@
-# FreeBuild No Collision — build notes
+# FreeBuild No Collision — setup / flag guidance
 
-## Goal
+Read **[docs/LESSONS.md](docs/LESSONS.md)** first (postmortem).
 
-Relax **placement collision / overlap** checks (dense flora, packing closer to walls/objects).
+## Overlay slots
 
-Companion overlay slot:
-
-| Mod | Overlay file |
+| Mod | File |
 |---|---|
 | FreeBuildNoSnapSupport | `WS-WindowsNoEditor_1_P.pak` |
 | FreeBuildNoCollision | `WS-WindowsNoEditor_2_P.pak` |
 
-## Important naming (do not reverse)
+## Absolute don’ts
 
-- `ZhiChi` (支持) ≈ **support / allow**
-- `ZhiNeng` (只能) ≈ **can only (restriction)** → must stay **FALSE**
-- `YunXu` (允许) ≈ **allow**
-- `JinZhi` / `BuNeng` ≈ **forbid / cannot** → usually **FALSE** to relax
+- `bZhiNeng* = true` (只能 = can only)
+- Copy `*JianCeBoxExtent` from **native** CDO (values are `(0,0,0)`)
+- Zero extents on purpose
+- `FitEverythingNoTerrain` / `HangEverythingNoTerrain` / `*NoZhiBei` without a tiny controlled test
+- Huge “kitchen sink” `_2_P` over all of JianZhu after corrupting Modkit assets
 
-## Conservative property set (current guidance)
+## Safer experiment shape
 
-Confirmed present on native CDO via probe (names may be missing on some builds — skip if absent).
+1. Restore `JianZhu/Base` from FreeBuild `Backup_Base_Original` if needed  
+2. Bool-only patch on **Base**  
+3. Cook `/Game/Blueprints/JianZhu/Base` only  
+4. Small `_2_P`; test; delete immediately if vanilla placement breaks  
 
-### Set FALSE
+## Candidate FALSE (collision lane)
 
-Collision detection boxes:
-
-- `bUseCollisionJianCeBox` (native CDO often **True** — main gate)
+- `bUseCollisionJianCeBox` (unproven alone — may break placement)
 - `bFilterCollisionJianCeResult`
-- `bUsesKuoZhanJianCeBox` / `bUsesKuoZhanJianCeBox2`
+- `bUsesKuoZhanJianCeBox` / `…2`
 - `bUseJueSeJianCeBox`
 - `bBuildingJianCeAroundJianZhuNum`
+- all `bZhiNeng*`
+- optional FreeBuild snap/support bools if baking into same pak
 
-Restrictions / “only on …” / bans:
-
-- `bZhiNengBuildOnShuWuTree`
-- `bZhiNengBuildOnTerrain`
-- `bZhiNengBuildUnderWater`
-- `bZhiNengBuildInShiNei`
-- `bJinZhiBuildUnderWater` / `bJinZhiBuildInShiNei`
-- `bBuNengBuildOnZhiBei` (cannot build on vegetation)
-- `bForceHookToTerrain` (force snap to terrain / flush-to-ground)
-
-Optional (if baking FreeBuild into the same `_2_P`):
-
-- `bForceHookToMaoDian`, support-chain / ZhiCheng check bools (same as FreeBuild)
-
-### Set TRUE
+## Candidate TRUE
 
 - `bForceBuildWhenFloating`
-- `bYunXuFitEverything` / `bYunXuHangEverything`
-- `bZhiChiBuildOnShuWuTree` (**ZhiChi**, not ZhiNeng)
-- `bWuShiJianZhuPingTaiBuildXianZhi` (ignore platform build limit) if present
+- `bYunXuFitEverything` / `bYunXuHangEverything` — only after Base-only proof
+- `bZhiChiBuildOnShuWuTree` (ZhiChi, not ZhiNeng)
 
-### Do **not** enable casually (broke all placement in one test build)
+## Recover game
 
-- `bFitEverythingNoTerrain` / `bHangEverythingNoTerrain`
-- `bFitEverythingNoZhiBei` / `bHangEverythingNoZhiBei`
-- Zeroing `*JianCeBoxExtent` vectors
-- Extreme `MaxFitTerrainSlope` values
-
-### Missing / not on CDO (skip)
-
-Early notes mentioned some names that **probe reported missing**, e.g. `bDoCollisionTest`, `bIfCollidedThenStopBuilding`, `bZhiChiBuildOnPingTai`, `bIgnoreLimitVolumeBuildOnRaftSpace`.
-
-## Native stages (not directly patchable via UGC)
-
-- `UHJianZhuBuildingComponent::HasDetectedCollision`
-- Overlap stages: trees / terrain / special collide lists
-- Manager gates such as `CanBuildJianZhuMirage`
-
-UGC/overlay can change **serialized defaults** the natives read; it cannot rewrite those C++ functions.
-
-## Pipeline
-
-1. Modkit `WS.uproject`
-2. Python patch of `/Game/Blueprints/JianZhu` (editor reflection + save)
-3. Cook `/Game/Blueprints/JianZhu`
-4. UnrealPak → `WS-WindowsNoEditor_2_P.pak` (+ `.sig`)
-5. Install to `WS\Content\Paks` (never overwrite base `WS-WindowsNoEditor.pak`)
-
-After a bad overlay: delete `_2_P` (+ `.sig`) from `Content\Paks` and keep FreeBuild `_1_P` if needed.
+Delete `Content\Paks\WS-WindowsNoEditor_2_P.pak` (+ `.sig`). Keep `_1_P` for FreeBuild.
