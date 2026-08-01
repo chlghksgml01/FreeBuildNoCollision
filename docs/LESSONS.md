@@ -106,21 +106,21 @@ Installed beside FreeBuild `_1_P`. Same bool recipe as `tools/patch_base_only.py
 
 **Why furniture / production still collide (at that time):** `_2_P` only cooked `/Game/Blueprints/JianZhu/Base`.
 
-### Wave 2 (2026-08-01 evening) — installed, awaiting retest
+### Wave 3 (2026-08-01) — remaining decorations / buildings — **installed**
 
-Same safe recipe via `tools/patch_furniture_wave.py` on:
+User ask: everything **except** campfire / workbench / chest / furniture folders.
 
-- `GongZuoTai` (workbenches / production)  
-- `JiaJu` (furniture / decor)  
-- `RongQi` (containers)
+- **Skipped re-patch:** `Base`, `GongZuoTai`, `JiaJu`, `RongQi` (kept from waves 1–2)  
+- **Patched:** all other JianZhu folders (`QiTa`, `Tier*`, `Festival`, `Lighting`, `FangYu`, `GameFunction`, …)  
+- STATS: scanned 1789, with_comp/patched **1564**, saved **779**  
+- Cooked `/Game/Blueprints/JianZhu` (early-stop; some sparse folders incomplete e.g. full `GameFunction`)  
+- `_2_P` rebuilt ≈ **9.8 MB / 1804** mount entries — **same size class as the old bad pak**, but **safe bool recipe only** (no zero extents / ZhiNeng TRUE)  
+- Installed to `Content\Paks` beside `_1_P`
 
-STATS: scanned 299, with_comp/patched 286, saved 143, failed 3, skipped 10.
+**Retest:** tier structure skins, lights, festival decor, QiTa (note: beds live under QiTa), traps, farms, etc.  
+If vanilla placement bricks → delete `_2_P` immediately (same recovery as before).
 
-Rebuilt `_2_P` = **Base + GongZuoTai + JiaJu + RongQi** (~850 KB, **412** mount entries).  
-Installed to `Content\Paks` (still keep `_1_P`). **Please retest** campfire / workbench / chest / bed / decor overlap.
-
-If still blocked on some items → likely `QiTa` or other folders; expand next.  
-If placement bricks → delete `_2_P` only.
+Script: `tools/patch_rest_wave.py`
 
 ---
 
